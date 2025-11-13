@@ -1,0 +1,49 @@
+{
+    "name": "比佣工具",
+    "version": "1.0",
+    "description": "一个能产生很多gmv的比佣工具",
+    "manifest_version": 3,
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": ["https://buyin.jinritemai.com/*"],
+        "css": ["content.css"],
+        "js": ["content.js","background.js"],
+        "run_at": "document_end"
+      }
+    ],
+    "permissions": ["https://buyin.jinritemai.com/*","storage","declarativeContent","tabs","activeTab","webRequest","webRequestBlocking"],
+    "host_permissions":["<all_urls>"],
+    "web_accessible_resources": [
+      {
+        "resources": ["background.js"],
+        "matches": ["<all_urls>"]
+      },
+      {
+        "resources": ["/images/app.png"],
+        "matches": ["<all_urls>"]
+      },
+      {
+        "resources": ["insert.js"],
+        "matches": ["<all_urls>"]
+      }
+    ],
+    "action": {
+      "default_popup": "index.html",
+      "default_icon": {
+        "16": "/images/menu.png",
+        "32": "/images/menu.png",
+        "48": "/images/menu.png",
+        "128": "/images/menu.png"
+      },
+      "default_title": "佣金比对"
+    },
+    "icons": {
+      "16": "/images/menu.png",
+      "32": "/images/menu.png",
+      "48": "/images/menu.png",
+      "128": "/images/menu.png"
+    }
+  }
